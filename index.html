@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course Registration Slip</title>
+  <style>
+    body {
+      font-family: "Times New Roman", serif;
+      background: #ffffff ;
+      padding: 20px;
+    }
+    .header {
+ min-height: 100px;
+  margin-bottom: 2px;
+  text-align: center;
+  background: #ffffff
+}
+
+.logos {
+  display: inline-flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.logo {
+  height: 55px;
+}
+
+.title {
+  
+  text-align: center;
+}
+
+.title h3 {
+  margin: 0;
+}
+
+.sub-header {
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+    .container {
+  width: 92%;
+  margin: auto;
+  border: 1px solid black;
+  padding: 20px 30px;
+  background: #ffffff;
+}
+
+    h2, h3 {
+      text-align: center;
+      margin: 6px 0;
+    }
+    .sub-header {
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .course-registration{
+        margin-top: 40px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #000;
+    }
+    th, td {
+      padding: 6px;
+      font-size: 13px;
+    }
+
+    /* ===== STUDENT INFO BLOCK ===== */
+    .info-table td {
+      border: none;
+      padding: 4px 12px; /* increased horizontal gap */
+      font-size: 13px;
+    }
+    .info-table {
+      border: 1px solid #000;
+    }
+    .label {
+      font-weight: bold;
+      width: 22%;
+      padding-right: 18px; /* extra space after label */
+    }
+    .value input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #000;
+      font-family: "Times New Roman", serif;
+      font-size: 13px;
+      outline: none;
+      padding-left: 4px; /* breathing space before text */
+    }
+    .hidden {
+      display: none;
+    }
+    button {
+      margin-top: 15px;
+      padding: 6px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <div class="logos">
+      <img src="logo.png" alt="KIET Logo" class="logo">
+      <img src="25 years.png" alt="25 Years" class="logo">
+      <img src="naac.png" alt="NAAC" class="logo">
+    </div>
+    
+      
+      <div class="sub-header">
+        A Technical Campus approved by AICTE & Affiliated to Dr. A.P.J. Abdul Kalam Technical University, Lucknow
+      </div>
+      <div class="course-registration"><h5>COURSE REGISTRATION SLIP FOR 2025–2026 Even</h5></div>
+      
+    
+  </div>
+  </div>
+  
+  
+
+  <!-- FORM (LOOKS EXACTLY LIKE SLIP) -->
+  <div id="formSection">
+    <table class="info-table">
+      <tr>
+        <td class="label">Student Name :</td>
+        <td class="value"><input id="name"></td>
+        <td class="label">Registration No. :</td>
+        <td class="value"><input id="reg"></td>
+      </tr>
+      <tr>
+        <td class="label">University Enroll No. :</td>
+        <td class="value"><input id="enroll"></td>
+        <td class="label">Academic Batch :</td>
+        <td class="value"><input id="batch"></td>
+      </tr>
+      <tr>
+        <td class="label">Degree :</td>
+        <td class="value"><input id="degree"></td>
+        <td class="label">Branch :</td>
+        <td class="value"><input id="branch"></td>
+      </tr>
+      <tr>
+        <td class="label">Semester :</td>
+        <td class="value"><input id="sem"></td>
+        <td class="label">Section :</td>
+        <td class="value"><input id="section"></td>
+      </tr>
+      <tr>
+        <td class="label">Roll No. :</td>
+        <td class="value" colspan="3"><input id="roll"></td>
+      </tr>
+    </table>
+
+    <center><button onclick="generateSlip()">Submit</button></center>
+  </div>
+
+  <!-- FINAL SLIP -->
+  <div id="detailsSection" class="hidden">
+    <table class="info-table">
+      <tr>
+        <td class="label">Student Name :</td>
+        <td id="dName"></td>
+        <td class="label">Registration No. :</td>
+        <td id="dReg"></td>
+      </tr>
+      <tr>
+        <td class="label">University Enroll No. :</td>
+        <td id="dEnroll"></td>
+        <td class="label">Academic Batch :</td>
+        <td id="dBatch"></td>
+      </tr>
+      <tr>
+        <td class="label">Degree :</td>
+        <td id="dDegree"></td>
+        <td class="label">Branch :</td>
+        <td id="dBranch"></td>
+      </tr>
+      <tr>
+        <td class="label">Semester :</td>
+        <td id="dSem"></td>
+        <td class="label">Section :</td>
+        <td id="dSection"></td>
+      </tr>
+      <tr>
+        <td class="label">Roll No. :</td>
+        <td colspan="3" id="dRoll"></td>
+      </tr>
+    </table>
+<table>
+  <tr>
+    <th>S.No</th>
+    <th>Course Code</th>
+    <th>Course Name</th>
+    <th>Component Name</th>
+    <th>Course Variant</th>
+    <th>Registration Type</th>
+    <th>Variant Faculty</th>
+    <th>Category</th>
+    <th>Credits</th>
+    <th>Remarks</th>
+  </tr>
+
+  <tr>
+    <td>1</td>
+    <td>HS113L</td>
+    <td>Aptitude-2</td>
+    <td>Theory</td>
+    <td>HS113L-Bachelor of Technology-HS113L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Sarvendra Pratap Singh</td>
+    <td>Core</td>
+    <td>1.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>2</td>
+    <td>IT311E</td>
+    <td>Cloud Computing & Operations</td>
+    <td>Blended</td>
+    <td>IT311E-Bachelor of Technology-IT311E-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Sagar Uniyal</td>
+    <td>Core</td>
+    <td>4.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>3</td>
+    <td>IT302L</td>
+    <td>Computer Networks</td>
+    <td>Theory</td>
+    <td>IT302L-Bachelor of Technology-IT302L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Kritika</td>
+    <td>Core</td>
+    <td>3.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>4</td>
+    <td>IT302P</td>
+    <td>Computer Networks Lab</td>
+    <td>Practical</td>
+    <td>IT302P-Bachelor of Technology-IT302P-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Kritika</td>
+    <td>Core</td>
+    <td>1.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>5</td>
+    <td>IT205P</td>
+    <td>Data Engineering Architecture</td>
+    <td>Practical</td>
+    <td>IT205P-Bachelor of Technology-IT205P-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Anupriya Pal</td>
+    <td>Core</td>
+    <td>2.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>6</td>
+    <td>CS401L</td>
+    <td>Design and Analysis of Algorithms</td>
+    <td>Theory</td>
+    <td>CS401L-Bachelor of Technology-CS401L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Sherish Johri</td>
+    <td>Core</td>
+    <td>3.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>7</td>
+    <td>CS401P</td>
+    <td>Design and Analysis of Algorithms Lab</td>
+    <td>Practical</td>
+    <td>CS401P-Bachelor of Technology-CS401P-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Sherish Johri</td>
+    <td>Core</td>
+    <td>1.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>8</td>
+    <td>CS206L</td>
+    <td>Operating System</td>
+    <td>Theory</td>
+    <td>CS206L-Bachelor of Technology-CS206L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Anjali Jain</td>
+    <td>Core</td>
+    <td>3.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>9</td>
+    <td>CS206P</td>
+    <td>Operating System Lab</td>
+    <td>Practical</td>
+    <td>CS206P-Bachelor of Technology-CS206P-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Anjali Jain</td>
+    <td>Core</td>
+    <td>1.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>10</td>
+    <td>HS114L</td>
+    <td>Soft Skills Essential-2</td>
+    <td>Theory</td>
+    <td>HS114L-Bachelor of Technology-HS114L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Himanshu Saxena</td>
+    <td>Core</td>
+    <td>0.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>11</td>
+    <td>HS112L</td>
+    <td>Universal Human Values</td>
+    <td>Theory</td>
+    <td>HS112L-Bachelor of Technology-HS112L-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Rajeev Singh</td>
+    <td>Core</td>
+    <td>3.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+
+  <tr>
+    <td>12</td>
+    <td>CS208B</td>
+    <td>Web Technology</td>
+    <td>Blended</td>
+    <td>CS208B-Bachelor of Technology-CS208B-2025-2026 Even-IT-C</td>
+    <td>Regular</td>
+    <td>Mayank Tyagi</td>
+    <td>Core</td>
+    <td>3.0</td>
+    <td style="text-align:center;"><input type="checkbox"></td>
+  </tr>
+</table>
+
+  </div>
+  
+</div>
+
+
+<script>
+  function generateSlip() {
+  // Grab DOM elements
+  const nameInput = document.getElementById("name");
+  const regInput = document.getElementById("reg");
+  const enrollInput = document.getElementById("enroll");
+  const batchInput = document.getElementById("batch");
+  const degreeInput = document.getElementById("degree");
+  const branchInput = document.getElementById("branch");
+  const semInput = document.getElementById("sem");
+  const sectionInput = document.getElementById("section");
+  const rollInput = document.getElementById("roll");
+
+  const dName = document.getElementById("dName");
+  const dReg = document.getElementById("dReg");
+  const dEnroll = document.getElementById("dEnroll");
+  const dBatch = document.getElementById("dBatch");
+  const dDegree = document.getElementById("dDegree");
+  const dBranch = document.getElementById("dBranch");
+  const dSem = document.getElementById("dSem");
+  const dSection = document.getElementById("dSection");
+  const dRoll = document.getElementById("dRoll");
+
+  const formSection = document.getElementById("formSection");
+  const detailsSection = document.getElementById("detailsSection");
+
+  // Validation
+  const fields = [
+    { input: nameInput, label: "Student Name" },
+    { input: regInput, label: "Registration No" },
+    { input: enrollInput, label: "University Enroll No" },
+    { input: batchInput, label: "Academic Batch" },
+    { input: degreeInput, label: "Degree" },
+    { input: branchInput, label: "Branch" },
+    { input: semInput, label: "Semester", numeric: true },
+    { input: sectionInput, label: "Section" },
+    { input: rollInput, label: "Roll No", numeric: true },
+  ];
+
+  for (let field of fields) {
+    const value = field.input.value.trim();
+    if (!value) {
+      alert(field.label + " is required");
+      field.input.focus();
+      return;
+    }
+    if (field.numeric && isNaN(value)) {
+      alert(field.label + " must be numeric");
+      field.input.focus();
+      return;
+    }
+  }
+
+  // Set values in final slip
+  dName.innerText = nameInput.value.trim();
+  dReg.innerText = regInput.value.trim();
+  dEnroll.innerText = enrollInput.value.trim();
+  dBatch.innerText = batchInput.value.trim();
+  dDegree.innerText = degreeInput.value.trim();
+  dBranch.innerText = branchInput.value.trim();
+  dSem.innerText = semInput.value.trim();
+  dSection.innerText = sectionInput.value.trim();
+  dRoll.innerText = rollInput.value.trim();
+
+  // Lock inputs
+  fields.forEach(f => f.input.disabled = true);
+
+  // Hide form, show final slip
+  formSection.style.display = "none";
+  detailsSection.classList.remove("hidden");
+}
+
+</script>
+
+
+
+</body>
+</html>
